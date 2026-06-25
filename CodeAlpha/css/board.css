@@ -1,0 +1,432 @@
+/* ═══════════════════════════════════════════════════════════════
+   BOARD / KANBAN STYLES
+   Signature element: glowing top-edge on columns, drag ghost
+   ═══════════════════════════════════════════════════════════════ */
+
+.board-view {
+  display: none;
+  flex-direction: column;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.board-view.active {
+  display: flex;
+}
+
+/* ─── Board Header ───────────────────────────────────────────── */
+.board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-surface);
+  flex-shrink: 0;
+}
+
+.board-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.project-color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.board-header-left h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.project-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  padding: 3px 10px;
+  border-radius: 99px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.board-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.board-members {
+  display: flex;
+  align-items: center;
+}
+
+.board-member-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-surface);
+  margin-left: -8px;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  transition: transform 0.2s var(--ease);
+  position: relative;
+}
+
+.board-member-avatar:first-child { margin-left: 0; }
+.board-member-avatar:hover { transform: translateY(-3px); z-index: 1; }
+
+/* ─── Kanban Board ───────────────────────────────────────────── */
+.kanban-board {
+  flex: 1;
+  display: flex;
+  gap: 16px;
+  padding: 20px 28px 28px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  align-items: flex-start;
+}
+
+/* ─── Column ─────────────────────────────────────────────────── */
+.kanban-column {
+  width: 292px;
+  flex-shrink: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--topbar-h) - 90px - 80px);
+  position: relative;
+  transition: border-color 0.2s var(--ease);
+}
+
+/* Signature: glowing column top accent */
+.kanban-column::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: var(--column-color, var(--accent));
+  border-radius: 0 0 4px 4px;
+  opacity: 0.7;
+  transition: opacity 0.2s, left 0.3s, right 0.3s;
+}
+
+.kanban-column:hover::before {
+  left: 10%;
+  right: 10%;
+  opacity: 1;
+}
+
+.kanban-column.drag-over {
+  border-color: var(--accent);
+  background: var(--bg-elevated);
+}
+
+.kanban-column.drag-over::before {
+  left: 0;
+  right: 0;
+  opacity: 1;
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+/* ─── Column Header ──────────────────────────────────────────── */
+.column-header {
+  padding: 14px 16px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.column-color-pip {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.column-title {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: text;
+  outline: none;
+  border-radius: 3px;
+  padding: 2px 4px;
+  margin: -2px -4px;
+}
+
+.column-title:focus {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+}
+
+.column-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-family: var(--font-mono);
+}
+
+.column-menu-btn {
+  opacity: 0;
+  color: var(--text-muted);
+  transition: opacity 0.2s;
+}
+
+.kanban-column:hover .column-menu-btn { opacity: 1; }
+
+/* ─── Cards Container ────────────────────────────────────────── */
+.column-cards {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 60px;
+}
+
+.column-cards::-webkit-scrollbar { width: 3px; }
+
+.drop-placeholder {
+  height: 80px;
+  border: 2px dashed var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.drop-placeholder.visible { opacity: 1; }
+
+/* ─── Column Footer ──────────────────────────────────────────── */
+.column-footer {
+  padding: 8px 10px 12px;
+  flex-shrink: 0;
+}
+
+.add-task-btn {
+  width: 100%;
+  padding: 9px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s var(--ease);
+  border: 1px dashed transparent;
+}
+
+.add-task-btn:hover {
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+
+/* ─── Task Card ──────────────────────────────────────────────── */
+.task-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 13px;
+  cursor: grab;
+  transition: all 0.2s var(--ease);
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.task-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--priority-color, transparent);
+  border-radius: 3px 0 0 3px;
+  opacity: 0.8;
+}
+
+.task-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.task-card:active { cursor: grabbing; }
+
+.task-card.dragging {
+  opacity: 0.4;
+  transform: scale(0.97);
+}
+
+.task-card.drag-ghost {
+  opacity: 1 !important;
+  transform: rotate(2deg) scale(1.02) !important;
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(108,99,255,0.3) !important;
+  border-color: var(--accent) !important;
+}
+
+/* Card content */
+.card-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.card-label {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 99px;
+  letter-spacing: 0.03em;
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+
+.card-desc {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.card-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-due {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.card-due.overdue { color: var(--danger); }
+.card-due.soon    { color: var(--warning); }
+
+.card-checklist-progress {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.card-checklist-mini-bar {
+  width: 36px;
+  height: 3px;
+  background: var(--bg-hover);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.card-checklist-mini-fill {
+  height: 100%;
+  background: var(--success);
+  border-radius: 99px;
+  transition: width 0.4s var(--ease);
+}
+
+.card-meta-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-assignee {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 9px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-comment-count {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ─── Add Column Button ──────────────────────────────────────── */
+.add-column-ghost {
+  width: 240px;
+  flex-shrink: 0;
+  height: 100px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+  align-self: center;
+}
+
+.add-column-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
